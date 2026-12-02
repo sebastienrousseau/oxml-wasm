@@ -31,6 +31,17 @@ jobs:
       - run: python3 scripts/test-fuzz-license-policy.py
       - run: python3 scripts/test-release-trust.py
 
+  readme-template:
+    name: README template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      # Headings, their order and unresolved placeholders, against the
+      # portfolio README template; the test runs the checker on fixtures
+      # first, so a checker that passes everything is caught.
+      - run: python3 scripts/test-check-readme.py
+      - run: python3 scripts/check-readme.py
+
   publish-helper-contract:
     name: Publish helper contract
     runs-on: ubuntu-latest
