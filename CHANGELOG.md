@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The lockfile resolved the yanked `pin-project-lite` 0.2.17, a
+  development-only dependency; it now resolves 0.2.19.
 - `doc/ARCHITECTURE.md` had an unlabelled code fence, and
   `doc/TESTING.md` a trailing blank line.
 - The publish dry-run fixture in `scripts/test-publish-dry-run.py`
