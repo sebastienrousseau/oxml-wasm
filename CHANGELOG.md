@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   0.0.13 and 0.0.16; every member now ships 0.0.17, so this crate
   moves from 0.0.13 straight to 0.0.17 (0.0.14 to 0.0.16 were never
   released). Package and fuzz harness metadata are aligned.
-- **Upgrade to `oxml` 0.0.13**, the latest published release, in
-  `Cargo.lock` and `fuzz/Cargo.lock`. The pin moves to `=0.0.17` once
-  that oxml release is published.
+- **Upgrade to `oxml` 0.0.17** (`=0.0.17`), the family release this
+  crate ships with, in `Cargo.toml`, `Cargo.lock` and `fuzz/Cargo.lock`.
+  The branch first moved from 0.0.12 to 0.0.13 (Dependabot #79).
 - **CI action updates.** `github/codeql-action` group,
   `EmbarkStudios/cargo-deny-action` 2.1.4 and `taiki-e/install-action`
   2.90.10.
