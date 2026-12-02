@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The README links the family manual** at
   <https://oxmllib.com/wasm/>.
 
+- **Built on the family's 0.0.18.** The `oxml` pin moves
+  from `=0.0.17` to `=0.0.18`, published on crates.io, so every
+  member of the suite ships the same version.
+
 ### Fixed
 
 - The lockfile resolved the yanked `pin-project-lite` 0.2.17, a
