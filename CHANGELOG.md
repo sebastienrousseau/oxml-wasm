@@ -5,7 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.0.17] - Unreleased
+## [0.0.18] - Unreleased
+
+### Added
+
+- **Markdown lint.** markdownlint-cli2 runs in CI (`markdown` job), in
+  `scripts/gate.sh` and as `make markdown`, with the rule exceptions
+  and their reasons in `.markdownlint-cli2.jsonc` (ADR 0001).
+- **Decision records** in `doc/adr/`, starting with the Markdown lint
+  dependency and Scorecard publication. `CONTRIBUTING.md` states that a
+  new dependency needs the maintainer's approval, recorded there.
+
+### Changed
+
+- **Release tags may be signed with the maintainer's Secretive key.**
+  `.github/allowed_signers` lists it beside the original ED25519 key,
+  and the trust test proves an ECDSA signer verifies.
+- **The OpenSSF Scorecard score is published.** The workflow uses
+  `ossf/scorecard-action` pinned by commit SHA in a job that passes the
+  publishing service's checks; the README shows the template's score
+  badge (ADR 0002).
+- **The README links the family manual** at
+  <https://oxmllib.com/wasm/>.
+
+### Fixed
+
+- The lockfile resolved the yanked `pin-project-lite` 0.2.17, a
+  development-only dependency; it now resolves 0.2.19.
+- `doc/ARCHITECTURE.md` had an unlabelled code fence, and
+  `doc/TESTING.md` a trailing blank line.
+- The publish dry-run fixture in `scripts/test-publish-dry-run.py`
+  still named version 0.0.13; it now names the crate's version.
+
+## [0.0.17] - 2026-12-02
 
 ### Changed
 

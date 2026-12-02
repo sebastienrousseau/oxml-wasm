@@ -16,7 +16,7 @@
   <a href="https://github.com/sebastienrousseau/oxml-wasm/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-wasm/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://crates.io/crates/oxml-wasm"><img src="https://img.shields.io/crates/v/oxml-wasm.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
   <a href="https://docs.rs/oxml-wasm"><img src="https://img.shields.io/badge/docs.rs-oxml--wasm-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-wasm/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-wasm/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-wasm"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-wasm?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14314"><img src="https://img.shields.io/cii/level/14314?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
@@ -78,7 +78,7 @@ npm install ./pkg                 # the generated package is named oxml-wasm
 
 ```toml
 [dependencies]
-oxml-wasm = "=0.0.17"
+oxml-wasm = "=0.0.18"
 ```
 
 The crate is on [crates.io](https://crates.io/crates/oxml-wasm), for a
@@ -443,10 +443,10 @@ the thin `#[wasm_bindgen]` layer over it.
 
 ## Security
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+OpenSSF Scorecard runs on every push to `main` and weekly, and publishes
+its score to the public service: the badge links to the full report.
+The same results are kept as CI artifacts and as repository posture
+findings in GitHub code scanning.
 
 No network access, no filesystem access, external entities never
 dereferenced, entity expansion bounded, `#![forbid(unsafe_code)]`.
@@ -466,6 +466,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-wasm)
+- [User guide](https://oxmllib.com/wasm/): the WebAssembly chapter of
+  the oxml family manual at oxmllib.com
 - [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/ARCHITECTURE.md)
 - [MEMORY.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MEMORY.md)
 - [MIGRATION-FROM-DOMPARSER.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MIGRATION-FROM-DOMPARSER.md)

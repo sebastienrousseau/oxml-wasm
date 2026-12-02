@@ -8,6 +8,7 @@
 | [MEMORY.md](MEMORY.md) | `free()`, and why the GC will not do it for you |
 | [MIGRATION-FROM-DOMPARSER.md](MIGRATION-FROM-DOMPARSER.md) | Command for command |
 | [TESTING.md](TESTING.md) | Native tests, wasm tests, and the Node examples |
+| [adr/](adr/index.md) | Decision records: Markdown linting, Scorecard publication |
 
 The library's own documentation covers the parser, XPath and the
 threat model:
