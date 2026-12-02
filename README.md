@@ -78,7 +78,7 @@ npm install ./pkg                 # the generated package is named oxml-wasm
 
 ```toml
 [dependencies]
-oxml-wasm = "=0.0.17"
+oxml-wasm = "=0.0.18"
 ```
 
 The crate is on [crates.io](https://crates.io/crates/oxml-wasm), for a
