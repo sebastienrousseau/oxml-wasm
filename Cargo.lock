@@ -155,7 +155,7 @@ checksum = "396a52ae51fc990e11a3333ec3ed6e218cfc9135595ff687e048d4643a48d1f1"
 
 [[package]]
 name = "oxml-wasm"
-version = "0.0.13"
+version = "0.0.17"
 dependencies = [
  "oxml",
  "wasm-bindgen",

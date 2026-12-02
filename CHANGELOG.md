@@ -5,6 +5,37 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.17] - Unreleased
+
+### Changed
+
+- **Family re-sync at 0.0.17.** The oxml suite had drifted between
+  0.0.13 and 0.0.16; every member now ships 0.0.17, so this crate
+  moves from 0.0.13 straight to 0.0.17 (0.0.14 to 0.0.16 were never
+  released). Package and fuzz harness metadata are aligned.
+- **Upgrade to `oxml` 0.0.13**, the latest published release, in
+  `Cargo.lock` and `fuzz/Cargo.lock`. The pin moves to `=0.0.17` once
+  that oxml release is published.
+- **CI action updates.** `github/codeql-action` group,
+  `EmbarkStudios/cargo-deny-action` 2.1.4 and `taiki-e/install-action`
+  2.90.10.
+- **README follows the portfolio template**, checked in CI by
+  `scripts/check-readme.py`. Issue and pull request templates and
+  `CODEOWNERS` added.
+- **Complexity ratchet.** Every function in `src/` is held to
+  cyclomatic 10, cognitive 15, Halstead difficulty 30 and 60 lines in
+  CI, against `complexity-baseline.tsv` (no existing offenders).
+
+### Fixed
+
+- **The README's install instruction.** It said
+  `npm install oxml-wasm@0.0.13`, but the package is not on npm; it is
+  built with `wasm-pack` and installed from `./pkg`.
+- **`fuzz/Cargo.lock` still resolved oxml 0.0.12**, so the fuzz
+  workspace failed to build with `--locked`.
+- **Action-pin tests compared one hardcoded SHA**, so every Dependabot
+  action update failed them; they now check the pin's shape.
+
 ## [0.0.13] - 2026-10-31
 
 ### Security
