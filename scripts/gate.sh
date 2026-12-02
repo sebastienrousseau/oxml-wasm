@@ -55,6 +55,9 @@ step "release trust contract" python3 scripts/test-release-trust.py
 step "example coverage contract" python3 scripts/test-example-coverage.py
 step "Scorecard policy" python3 scripts/test-scorecard-policy.py
 step "README template" python3 scripts/test-check-readme.py
+# Per-function complexity against the committed baseline: a new
+# offender, or a baselined one that got worse, fails.
+step "complexity ratchet" python3 scripts/check-complexity.py
 step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check
 step "clippy"         cargo "+$TOOLCHAIN" clippy --all-targets --all-features -- -D warnings
