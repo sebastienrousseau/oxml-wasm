@@ -83,13 +83,13 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "oxml"
-version = "0.0.12"
+version = "0.0.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "099a65b3139999c480e6e8973c2c7ddba41be2acda6fc9375a5569f072d7aa93"
+checksum = "111eacc0f79c711319153b3e047537f8a1372e0260b2a98b02cac0a62cd489a2"
 
 [[package]]
 name = "oxml-wasm"
-version = "0.0.13"
+version = "0.0.17"
 dependencies = [
  "oxml",
  "wasm-bindgen",
@@ -97,7 +97,7 @@ dependencies = [
 
 [[package]]
 name = "oxml-wasm-fuzz"
-version = "0.0.13"
+version = "0.0.17"
 dependencies = [
  "libfuzzer-sys",
  "oxml-wasm",

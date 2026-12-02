@@ -31,6 +31,37 @@ jobs:
       - run: python3 scripts/test-fuzz-license-policy.py
       - run: python3 scripts/test-release-trust.py
 
+  complexity:
+    name: Complexity ratchet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: 1.98.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Install rust-code-analysis-cli
+        run: cargo install rust-code-analysis-cli --version 0.0.25 --locked
+      # Per-function ceilings: cyclomatic 10, cognitive 15, Halstead
+      # difficulty 30, 60 source lines. The functions already over one
+      # are listed in `complexity-baseline.tsv` with their numbers; a
+      # new offender, or a listed one that got worse, fails here. The
+      # baseline is rewritten only by `--update`, which can only lower a
+      # number or drop a row, so the backlog shrinks and never grows.
+      - name: No function may get more complex than the baseline
+        run: python3 scripts/check-complexity.py
+
+  readme-template:
+    name: README template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      # Headings, their order and unresolved placeholders, against the
+      # portfolio README template; the test runs the checker on fixtures
+      # first, so a checker that passes everything is caught.
+      - run: python3 scripts/test-check-readme.py
+      - run: python3 scripts/check-readme.py
+
   publish-helper-contract:
     name: Publish helper contract
     runs-on: ubuntu-latest
@@ -150,7 +181,7 @@ jobs:
         with:
           toolchain: nightly-2026-10-13
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: cargo-llvm-cov@0.9.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
@@ -214,7 +245,7 @@ jobs:
       # script was fetched over the network and executed unverified on
       # every run, so whatever it happened to contain that day became
       # part of this build.
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: wasm-pack@0.15.0
       - run: wasm-pack build --target web --release
@@ -246,7 +277,7 @@ jobs:
         with:
           toolchain: 1.98.0
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: cargo-llvm-cov@0.9.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
@@ -277,7 +308,7 @@ jobs:
         with:
           toolchain: 1.98.0
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: cargo-llvm-cov@0.9.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
