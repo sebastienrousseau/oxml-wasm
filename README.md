@@ -466,6 +466,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-wasm)
+- [User guide](https://oxmllib.com/wasm/): the WebAssembly chapter of
+  the oxml family manual at oxmllib.com
 - [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/ARCHITECTURE.md)
 - [MEMORY.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MEMORY.md)
 - [MIGRATION-FROM-DOMPARSER.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MIGRATION-FROM-DOMPARSER.md)
