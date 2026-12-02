@@ -95,4 +95,3 @@ Branch coverage needs a nightly toolchain: `cargo llvm-cov --branch`
 does not build on the version this project pins. It was recorded as
 unmeasurable for a while on the strength of that one failure, which
 was a conclusion drawn from a single attempt.
-

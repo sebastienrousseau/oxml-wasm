@@ -4,7 +4,7 @@
 
 Two files, and the split between them is the whole design.
 
-```
+```text
 src/core.rs   everything the bindings do, in plain Rust
 src/lib.rs    a #[wasm_bindgen] layer, one line per function
 ```
