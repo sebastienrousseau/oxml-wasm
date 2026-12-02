@@ -1,0 +1,7 @@
+# Every path needs a reviewer who knows it. One maintainer today; a
+# second owner goes on each line when there is one (OpenSSF Gold asks
+# for two-person review).
+*                       @sebastienrousseau
+/src/                   @sebastienrousseau
+/.github/               @sebastienrousseau
+/fuzz/                  @sebastienrousseau

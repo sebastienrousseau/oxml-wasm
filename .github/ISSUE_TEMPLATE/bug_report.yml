@@ -1,0 +1,40 @@
+name: Bug report
+description: A document parsed or queried wrongly, a binding that throws when it should not, or a crash.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: oxml-wasm version
+      placeholder: "0.0.17"
+    validations:
+      required: true
+  - type: textarea
+    id: document
+    attributes:
+      label: Smallest document and call that show it
+      description: Paste the XML and the JavaScript call (for example `doc.queryText("//title")`) inline.
+      render: javascript
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Include the thrown message or the wrong output, verbatim.
+    validations:
+      required: true
+  - type: dropdown
+    id: entry
+    attributes:
+      label: Entry point
+      options: [parse, isWellFormed, queryText, queryValue, queryCount, toXml, rootName / size, free / Symbol.dispose, Other]
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and wasm-pack target
+      placeholder: "Chrome 140, --target web / Node 24, --target nodejs"
+    validations:
+      required: true
