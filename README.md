@@ -78,7 +78,7 @@ npm install ./pkg                 # the generated package is named oxml-wasm
 
 ```toml
 [dependencies]
-oxml-wasm = "=0.0.18"
+oxml-wasm = "=0.0.19"
 ```
 
 The crate is on [crates.io](https://crates.io/crates/oxml-wasm), for a
@@ -91,7 +91,7 @@ Rust project that builds its own WebAssembly module on top of it.
 | | Floor | How it is held |
 | :--- | :--- | :--- |
 | Rust (to build from source) | 1.89.0 (`rust-version` in `Cargo.toml`) | `./scripts/gate.sh` runs an MSRV build; CI and the gate build with the pinned 1.98.0 |
-| Build tool | `wasm-pack` 0.15.0 | the version CI installs |
+| Build tool | `wasm-pack` 0.15.1 | the version CI installs |
 | Browser | any with WebAssembly | there is no polyfilled fallback |
 | Node | the release on GitHub's `ubuntu-latest` runner | CI runs `wasm-pack test --node` and the Node examples there; no older Node is tested |
 
@@ -564,7 +564,7 @@ polyfilled fallback.
   crate: any release may change the API. The CHANGELOG says what
   changed in each one.
 - **Version lockstep.** Every crate in the oxml suite ships the same
-  version, so `oxml-wasm` 0.0.18 is built against the oxml release the
+  version, so `oxml-wasm` 0.0.19 is built against the oxml release the
   manifest pins exactly (`oxml = "=…"`), never a range.
 - **Output stability.** Query results and error messages come from
   oxml and can change between releases. Do not parse error messages;

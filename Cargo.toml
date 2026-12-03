@@ -1,6 +1,6 @@
 [package]
 name = "oxml-wasm"
-version = "0.0.18"
+version = "0.0.19"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT OR Apache-2.0"
@@ -10,7 +10,7 @@ documentation = "https://docs.rs/oxml-wasm"
 readme = "README.md"
 keywords = ["xml", "xpath", "wasm", "webassembly", "parser"]
 categories = ["wasm", "parser-implementations"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 # What reaches crates.io.
 #

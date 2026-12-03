@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -48,7 +48,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -57,6 +57,11 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
+          # The default token cannot read classic branch protection, so
+          # Branch-Protection errors out. SCORECARD_TOKEN is a read-only
+          # fine-grained token (Administration: read) that can; while it
+          # is unset the default token is used, as before.
+          repo_token: ${{ secrets.SCORECARD_TOKEN || github.token }}
           publish_results: true
 
       # Retain comparisons for five days; missing output is a failure.
@@ -132,7 +137,7 @@ jobs:
       # These are repository posture findings, not source-code defects;
       # do not dismiss them merely to reduce the alert count.
       - name: Upload posture results to code scanning
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif
           category: /tool:scorecard

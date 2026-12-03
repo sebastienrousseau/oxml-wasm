@@ -89,7 +89,7 @@ checksum = "a6202426e657b6a2d555e58dedcf0d0f116edd6c8046fafaa168ffc1cffb8288"
 
 [[package]]
 name = "oxml-wasm"
-version = "0.0.18"
+version = "0.0.19"
 dependencies = [
  "oxml",
  "wasm-bindgen",
@@ -97,7 +97,7 @@ dependencies = [
 
 [[package]]
 name = "oxml-wasm-fuzz"
-version = "0.0.18"
+version = "0.0.19"
 dependencies = [
  "libfuzzer-sys",
  "oxml-wasm",
