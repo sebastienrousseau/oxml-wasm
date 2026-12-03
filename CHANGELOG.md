@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CI-installed tool moves to its latest release (codeql-action 4.39.5,
   install-action 2.90.12, cargo-deny-action 2.1.5, cargo-audit 0.23.0,
   cargo-llvm-cov 0.9.2 and others), the same in every family repository.
+- **Built on the family's 0.0.19.** The `oxml` pin moves
+  from `=0.0.18` to `=0.0.19`, published on crates.io, so every
+  member of the suite ships the same version.
 
 ## [0.0.18] - 2026-12-02
 
