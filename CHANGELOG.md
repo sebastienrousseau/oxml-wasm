@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Scorecard can read branch protection.** The Scorecard analysis uses
   a read-only `SCORECARD_TOKEN` when the secret is set, so the
   Branch-Protection check no longer ends in an internal error.
+- **CI on the latest actions and tools.** Every pinned action and
+  CI-installed tool moves to its latest release (codeql-action 4.39.5,
+  install-action 2.90.12, cargo-deny-action 2.1.5, cargo-audit 0.23.0,
+  cargo-llvm-cov 0.9.2 and others), the same in every family repository.
 
 ## [0.0.18] - 2026-12-02
 

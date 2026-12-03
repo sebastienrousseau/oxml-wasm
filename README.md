@@ -91,7 +91,7 @@ Rust project that builds its own WebAssembly module on top of it.
 | | Floor | How it is held |
 | :--- | :--- | :--- |
 | Rust (to build from source) | 1.89.0 (`rust-version` in `Cargo.toml`) | `./scripts/gate.sh` runs an MSRV build; CI and the gate build with the pinned 1.98.0 |
-| Build tool | `wasm-pack` 0.15.0 | the version CI installs |
+| Build tool | `wasm-pack` 0.15.1 | the version CI installs |
 | Browser | any with WebAssembly | there is no polyfilled fallback |
 | Node | the release on GitHub's `ubuntu-latest` runner | CI runs `wasm-pack test --node` and the Node examples there; no older Node is tested |
 
