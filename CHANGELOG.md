@@ -5,7 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.0.19] - Unreleased
+## [0.0.20] - Unreleased
+
+### Added
+
+- **Fuzzing on every pull request.** ClusterFuzzLite builds the fuzz
+  targets from `.clusterfuzzlite/` and fuzzes the code a pull request
+  changes for five minutes, starting from the tracked seeds.
+- **The gate replays the fuzz seeds.** `make fuzz-replay`, also a step
+  of `scripts/gate.sh`, runs every tracked seed through its target on
+  the stable toolchain, without cargo-fuzz, so an input that once
+  found a bug stays checked.
+
+## [0.0.19] - 2026-12-03
 
 ### Changed
 
