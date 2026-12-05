@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the stable toolchain, without cargo-fuzz, so an input that once
   found a bug stays checked.
 
+### Changed
+
+- Depends on the published oxml 0.0.20 (`=0.0.20`), the family's
+  release this crate ships with.
+- The ClusterFuzzLite base image moves to its current digest.
+
 ## [0.0.19] - 2026-12-03
 
 ### Changed
