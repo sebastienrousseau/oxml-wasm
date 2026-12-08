@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The ClusterFuzzLite base image moves to its current digest.
+- `.github/allowed_signers` trusts the CachyOS workstation's ED25519
+  key (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
+  entry names the GitHub noreply address. Earlier tags still verify.
 
 ## [0.0.20] - 2026-12-05
 
