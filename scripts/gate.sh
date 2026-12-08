@@ -29,7 +29,7 @@ MSRV="${OXML_WASM_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-wasm-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-wasm-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
