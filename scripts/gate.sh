@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # Everything CI runs, locally, in the order that fails fastest.
 #
@@ -60,6 +62,8 @@ step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
 # Per-function complexity against the committed baseline: a new
 # offender, or a baselined one that got worse, fails.
 step "complexity ratchet" python3 scripts/check-complexity.py
+# SPDX header in every source file, licence texts in LICENSES/.
+step "SPDX headers"   python3 scripts/check-spdx.py
 step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check
 step "clippy"         cargo "+$TOOLCHAIN" clippy --all-targets --all-features -- -D warnings
