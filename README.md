@@ -78,7 +78,7 @@ npm install ./pkg                 # the generated package is named oxml-wasm
 
 ```toml
 [dependencies]
-oxml-wasm = "=0.0.20"
+oxml-wasm = "=0.0.21"
 ```
 
 The crate is on [crates.io](https://crates.io/crates/oxml-wasm), for a
@@ -564,7 +564,7 @@ polyfilled fallback.
   crate: any release may change the API. The CHANGELOG says what
   changed in each one.
 - **Version lockstep.** Every crate in the oxml suite ships the same
-  version, so `oxml-wasm` 0.0.20 is built against the oxml release the
+  version, so `oxml-wasm` 0.0.21 is built against the oxml release the
   manifest pins exactly (`oxml = "=…"`), never a range.
 - **Output stability.** Query results and error messages come from
   oxml and can change between releases. Do not parse error messages;
