@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.22] - 2026-12-09
+
+### Changed
+
+- Depends on the published oxml 0.0.22 (`=0.0.22`), the family's
+  release this crate ships with. oxml 0.0.22 fixes GHSA-jxm2-mmgm-ggm5:
+  the streaming reader held memory in proportion to the number of
+  distinct names in a document.
+
 ### Fixed
 
 - **Lockfiles moved off the yanked serde 1.0.229** (and its `serde_core`
