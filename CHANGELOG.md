@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update SHA-pinned GitHub Actions (`github/codeql-action` v4.39.6, `taiki-e/install-action` v2.90.18, and `dtolnay/rust-toolchain` `d915a31`).
+
 ## [0.0.22] - 2026-12-09
 
 ### Changed
