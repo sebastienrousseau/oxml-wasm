@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxmllib.github.io/main/_layouts/assets/logo.svg" alt="oxml-wasm logo" width="128" />
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="oxml-wasm logo" width="128" />
 </p>
 
 <h1 align="center">oxml-wasm</h1>
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-wasm/main/.github/demo.gif" alt="cargo running the query_a_document example: oxml-wasm parsing a document and answering XPath queries" width="100%" />
+  <img src="https://cloudcdn.pro/oxml-wasm/v1/images/demo-0.0.22.gif" alt="cargo running the query_a_document example: oxml-wasm parsing a document and answering XPath queries" width="100%" />
 </p>
 
 ---
@@ -84,6 +84,9 @@ oxml-wasm = "=0.0.22"
 The crate is on [crates.io](https://crates.io/crates/oxml-wasm), for a
 Rust project that builds its own WebAssembly module on top of it.
 
+[Repology](https://repology.org/project/rust:oxml-wasm/versions) tracks which
+distributions ship oxml-wasm.
+
 ---
 
 ## Requirements
@@ -96,6 +99,16 @@ Rust project that builds its own WebAssembly module on top of it.
 | Node | the release on GitHub's `ubuntu-latest` runner | CI runs `wasm-pack test --node` and the Node examples there; no older Node is tested |
 
 The native test suite runs on Linux, macOS and Windows in CI.
+
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
 
 ---
 
@@ -457,7 +470,7 @@ node and string budgets. The runtime must still enforce linear-memory
 and execution limits; sandboxing is not a denial-of-service guarantee.
 
 See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/SECURITY-MODEL.md>.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -468,13 +481,16 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [API documentation](https://docs.rs/oxml-wasm)
 - [User guide](https://oxmllib.com/wasm/): the WebAssembly chapter of
   the oxml family manual at oxmllib.com
-- [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/ARCHITECTURE.md)
-- [MEMORY.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MEMORY.md)
-- [MIGRATION-FROM-DOMPARSER.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/MIGRATION-FROM-DOMPARSER.md)
-- [TESTING.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/doc/TESTING.md)
+- [ARCHITECTURE.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/ARCHITECTURE.md)
+- [MEMORY.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/MEMORY.md)
+- [MIGRATION-FROM-DOMPARSER.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/MIGRATION-FROM-DOMPARSER.md)
+- [TESTING.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/TESTING.md)
 - [CHANGELOG.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/CHANGELOG.md)
 - [CONTRIBUTING.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/sebastienrousseau/oxml-wasm/blob/main/SECURITY.md)
+- [Dependencies](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/oxml-wasm/blob/main/docs/MIGRATION-FROM-DOMPARSER.md)
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
 
 ### FAQ
 
