@@ -85,6 +85,7 @@ step "wasm build"     cargo "+$TOOLCHAIN" build --target wasm32-unknown-unknown 
 # reports success over what it did not run.
 if command -v wasm-pack >/dev/null 2>&1; then
   step "wasm-pack build" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" wasm-pack build --target web --release
+  step "README snippets" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" python3 scripts/test-readme-snippets.py
   # The `#[wasm_bindgen]` layer cannot run under `cargo "+$TOOLCHAIN" test`, so
   # without this nothing exercises the JavaScript-facing API at all.
   step "wasm-pack test" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" wasm-pack test --node
@@ -116,6 +117,14 @@ step "coverage 95%" cargo "+$TOOLCHAIN" llvm-cov --remap-path-prefix --all-featu
 step "published figures" python3 scripts/check-figures.py
 
 step "package claims" python3 scripts/check-package.py
+
+# Relative links and anchors in every tracked Markdown file.
+step "doc links"      python3 scripts/check-doc-links.py
+# Third-party crates, actions, images and tools: the set only shrinks.
+step "dependency baseline" python3 scripts/dependency-gate.py
+# A break before 0.1.0 has to be announced in the CHANGELOG.
+step "API breakage"   env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/check-api.sh
+step "reproducible build" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/reproducible.sh
 
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 

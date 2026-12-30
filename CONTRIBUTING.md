@@ -26,7 +26,7 @@ If none of them appeal, opening an issue to ask is fine.
   faster, the pull request should say by how much, measured.
 - **No new dependency without approval.** A new dependency of any
   kind, including a CI or development tool, needs the maintainer's
-  explicit approval, recorded in [`doc/adr/`](doc/adr/index.md)
+  explicit approval, recorded in [`docs/adr/`](docs/adr/index.md)
   (markdownlint-cli2, a CI-only tool, is the first).
 
 ## Getting set up

@@ -9,11 +9,11 @@
 ## Context
 
 The portfolio standard asks for CI docs-linting at L2 (category 8 of
-the compliance matrix). This repository's Markdown (README, `doc/`,
+the compliance matrix). This repository's Markdown (README, `docs/`,
 changelog, release notes) was checked only for the README's heading
 order, so an unlabelled code fence or a stray blank line went
-unnoticed. The first run found both, in `doc/ARCHITECTURE.md` and
-`doc/TESTING.md`.
+unnoticed. The first run found both, in `docs/ARCHITECTURE.md` and
+`docs/TESTING.md`.
 
 ## Options considered
 

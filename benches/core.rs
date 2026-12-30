@@ -8,7 +8,7 @@
 //! per call rather than per megabyte.
 //!
 //! Absolute numbers describe the machine as much as the code — see
-//! `oxml`'s `doc/BENCHMARKS.md`. Compare runs, not numbers.
+//! `oxml`'s `docs/BENCHMARKS.md`. Compare runs, not numbers.
 
 use std::fmt::Write as _;
 use std::hint::black_box;
